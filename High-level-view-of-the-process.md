@@ -8,20 +8,20 @@ The dataset that we've worked with consists of over 40K images of floor plans (t
 The process of rendering the 2D images in 3D requires a number of intermediate steps.All these steps, together, are referred to as the pipeline, with the original sketch (image) as input and 3D render and backprojection as the output. For each image, the following steps are executed, in the order they are stated in:
 ### 1. Box+Thresh+Inversion:
 To put it in simple words, this pass takes the raw images, tries to remove noise and generate a black-and-white image consisting of *only* the thick lines found in the raw image. Improvements in this stage, i.e. better noise removal, will lead to better overall results.  
-**Input -**  Raw image  ('./raw_images/')  
-**Output -** B/W image ('./Input_images/')
+**Input -**  Raw image (./raw_images/)  
+**Output -** B/W image (./Input_images/)
 ### 2. Hough line Transform:
 Hough line transform is used for extracting horizontal and vertical lines from an image. We use *OpenCV*'s implementation in this step of the pipeline (refer <https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html> for documentation). The output of this pass, the *lines* present in the image, form the skeleton of the final render. So, the better the detection of lines, the better will the final result be.  
-**Input -** B/W image  
-**Output -** Lines present in the image as detected by the *OpenCV*'s HoughLine function
+**Input -** B/W image (./Input_images/)  
+**Output -** Lines present in the image as detected by the *OpenCV*'s HoughLine function (./Screenshots/Snapped_hough_lines/)
 ### 3. Cleaning:
 The output of the previous step consists of a lot of noise - overlapping lines, un-fused corners, small redundant lines that are detected over texts, and some lines that do not overlap with the original image. This pass tries to handle a few of these problems - overlapping lines are merged to single lines, corners of lines that should have been connected are fused, and small redundant lines are removed. Small lines present in the image sometimes cause problems.  
-**Input -** Lines present in the image as detected by the *OpenCV*'s HoughLine function  
-**Output -** *Cleaned* lines (as per the criteria stated above)
+**Input -** Lines present in the image as detected by the *OpenCV*'s HoughLine function (./Screenshots/Snapped_hough_lines/)  
+**Output -** *Cleaned* lines (as per the criteria stated above) (./Screenshots/Cleaned_lines)
 ### 4. Extrusion and generation of *.ply* file:
 Till the previous step, we were dealing with one dimensional lines that can't be rendered in 3D. We need to extend the *1D lines* to 2D, and extrude the *2D planes* to 3D. This step does exactly that. The generated 3D surfaces are written to a *PLY* file. We chose *PLY* format as writing code for parsing it for *OpenGL* was simple and it is natively supported by *WebGL*, should we wish to render the 3D model in a browser.  
-**Input -** *Cleaned* lines  
-**Output -** *.ply* file containing the vertices, normals, and surfaces of the 3D model.  
+**Input -** *Cleaned* lines (./Screenshots/Cleaned_lines)  
+**Output -** *.ply* file containing the vertices, normals, and surfaces of the 3D model. (./PLY source files/Generated)  
   
 The 4 steps are run for each image present, and the resulting *.ply* file, is ready to render.  
   
