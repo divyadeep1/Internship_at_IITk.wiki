@@ -8,7 +8,7 @@ The dataset that we've worked with consists of over 40K images of floor plans (t
 The process of rendering the 2D images in 3D requires a number of intermediate steps.All these steps, together, are referred to as the pipeline, with the original sketch (image) as input and 3D render and backprojection as the output. For each image, the following steps are executed, in the order they are stated in:
 ### 1. Box+Thresh+Inversion:
 To put it in simple words, this pass takes the raw images, tries to remove noise and generate a black-and-white image consisting of *only* the thick lines found in the raw image. Improvements in this stage, i.e. better noise removal, will lead to better overall results.  
-**Input -**  Raw image  ('./raw_images/')
+**Input -**  Raw image  ('./raw_images/')  
 **Output -** B/W image ('./Input_images/')
 ### 2. Hough line Transform:
 Hough line transform is used for extracting horizontal and vertical lines from an image. We use *OpenCV*'s implementation in this step of the pipeline (refer <https://docs.opencv.org/2.4/doc/tutorials/imgproc/imgtrans/hough_lines/hough_lines.html> for documentation). The output of this pass, the *lines* present in the image, form the skeleton of the final render. So, the better the detection of lines, the better will the final result be.  
