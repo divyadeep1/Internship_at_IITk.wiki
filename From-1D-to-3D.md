@@ -1,0 +1,1 @@
+After cleaning the lines and changing the representation to a graph structure, we proceed to extend the 1D lines to 2D planes of varying thickness, depending on the **edge weight**. These 2D planes are then extruded in the third dimension as well.
