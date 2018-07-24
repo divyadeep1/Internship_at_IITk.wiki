@@ -31,7 +31,9 @@ Intersecting lines need to be split into 4 different lines because in real world
 2.  For every other *line2* in *lines*:
 3.    Get *intersection point* of *line1* and *line2*  
 4.    If the *intersection point* lies inside the two line segments, go to next step, otherwise go to step 2  
-5.      Remove the original 2 lines from the list *lines* and insert 4 new lines, where each new line consists of the following two end points - 1 point from the 4 end points of the two line segments, and other end point as the *intersection point*.  
+5.      Remove the original 2 lines from the list *lines* and insert 4 new lines, where each new line consists of the   
+        following two end points - 1 point from the 4 end points of the two line segments, and other end point as the  
+        *intersection point*.  
 
 ***
 There's another pass that immediately follows the cleaning process - conversion of the lines' representation from [line_no., x1, x2, y1, y2, weight] to a graph structure, with the *vertices* as the **nodes** and the *walls* as the **edges**, and *weight* as the **edge weight**. This operation is performed in the **walls_to_graph.py** file, which is located in <https://github.com/divyadeep1/Internship_at_IITk/tree/master/graph_formation> as well. The location of the input and output is described below:  
