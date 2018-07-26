@@ -1,19 +1,19 @@
 After cleaning the lines and changing the representation to a graph structure, we proceed to extend the 1D lines to 2D planes of varying thickness, depending on the **edge weight**. These 2D planes are then extruded in the third dimension as well. The file **extruder.py** handles this operation, taking help from **face_maker.py** for making 2D planes from the given 1D lines, and generating the *PLY* file after the extrusion operation.  
 Visually we can see that for such an arrangement of lines:  
-> ![1D lines](https://lh6.googleusercontent.com/t2u3kV7UZfle6_htshTUobGr7xzDNKNFjkv-R9ZoxrQLCv6hzu6FJI3nzbIfDDcYWVS88YSsu6WJ1ZScMu9jsM6x8q2iinfUyLJsmQI=s500)  
+> ![1D lines](https://gdurl.com/4Dn9)  
 
 The following 2D planar arrangement is the result:  
 
-> ![2-D planes](https://lh6.googleusercontent.com/JaxCDd-igggPSS4rLPkq3-hP-WrqWGi3BOBd3u-xzUSs0wEXQgjCVIb6Gvm6ECRzynFUPhuX1ff3dtbdffxUJBSJdrkB85N2A5gkUHE=s500)  
+> ![2-D planes](https://gdurl.com/t-DH)  
  
 **But how did we do it?**  
 Using *vectors*.  
 For every *line* (keep in mind that graph representation is used!) in the given input, we do the following operation:  
-> ![Hand written explanation of extending lines in 2D](https://lh3.googleusercontent.com/vGUWdQi3SCr8rfn4AfoqqoIyCjQPRdKYKlXPSX1QzCoznr-vTXCeCyhhsQzmcoF_if3gTmQS2-2iBm0VNYjsla4xf8yx10uIUBzcHifleErkKjZK7VYmXR4Bl0wbWXk4CRWs0Xtv2rOXyecpby85UW3S1O185skqZdwFdYLrRSXY57ajM98wzA5jDbWzx0iPcOF7xYxN6RavhpLhDBZQBQm77_h4KnnBA2bhHsoDjaKMK20aqZsFS34Xtm8ZEgkRO0VAj7Kgr0QbPgL2cz3FXXvu6BFuWRBSr5E1hlBEGWDI0yCHUSK3szcRNdVm3JbZBSpsF25rb__W_zClR1R52MjdNwEwvOSjV6Vq57WwE6bIb_V9loAQgiiE5HTzkWnhtvqFnQlNPV5iSrn1DgGmwpmTYjT9POQcpAQDLpAA5IAewZ3Ht6V7S3GuUV4P2_D6LNpDD1cQO63KOmvFlfHRZV9CTJNmLp08s2bH9wZ1RVbsmaPNfOX0GDQMLnTCXzrh1ry9R2pY6lDlP9PcY8P5HWGzabhE7qI917wtNznsPmkHaUh6K49CLTeI9Z2r-GJohYdtjIIsW9P5ax_653W0D2_P4xvxEv_ViwTKNzMG=w1310-h982-no)  
+> ![Hand written explanation of extending lines in 2D](https://gdurl.com/gyP0)  
 
 For nodes with more than two edges, we need to perform fusion of the intersection points of the newly created lines:  
-> ![Fusion of intersecting points 1](https://lh3.googleusercontent.com/A3BHNn6KtPWShORU1tL3nDoJREUXH1yopx_mymVxt0bos71C2x0ySdw8N57fR24C36HBadj_E3zMMYu3i6C_wmZuHEGH_EWIXDjfqLKliTbT7sTbzdwQ-InJ0nXDdaYzvS3gV9aHkFnMdcsBKmb2kkkuCZdWfqge7pvoIl2M2fkETztwNNT75QYKurUIUwLW-ZBCrfwLzJkaXsImUMNz-fnnOXCPbog5KDywNC9QfHvPZzwfqa3pawP3XBfPLaKaEMoqMmMZS4PbFrrEC2C8cjKqGHMicU5gg4SNkloqvlqQJ62qiPbOH8-5pb4-rM5chN318fn2bOqALK6FvDrcEa9bsn1VOG7GNYxF0uWEkDG8VUZ7qup5LUA-Q7UtAERAoTboF5mFPr03MDammTaPZW8UpZ6R6BtktxcGS4V8vU_Kk30bpjLsnVAYhtKaCELdNdtLJyWJnJDdJLaLW1HKDuKrlbeBVkaEL51gJnmjkv8a84oHLDeds2_OOT345y1Rn3vi3QWoJLIDnQVs0vvoGR4kypWWBKQZige03J-JwnHwQnzrxe2arCexC-9u4xS5TJkA8fDT0myjuzfJmK1LsoO3_UwomP-Erw1aIHhC=w737-h982-no)
-> ![Fusion of intersecting points 2](https://lh3.googleusercontent.com/R1oWqSDj_DajA3IG23nqNsPF3cEx4pV4oy6MJHOBlYyWvGbi0hSn0bSiLs1A9-njVyo9w3NDzCjJm-qZ4aj18lvz3BMZb3FjHq8Put9laJXXpKw87T6pRn_FHHkCUZaU9Uhe9lBIgDjQUMZ76oZJZCK6HNQvVzsF_-OCiBQwBfecI560fdD4JaVQ7ydQUPtG-fxMDBHNdNgnUhlJgzPrYKyK5hTrPHiDKqpHl_kv_vjNNATAAnX-HBdKrkWqW0X1tXEZlHPf2js7t9s5d85GSYX2_c9aT48YI91QfzOWTAbI3cuDS2UsfRc5qDA7fB1yWsoFs50uJMkK-q8J10VoNA0apcYXsgnPHqS38Ch-ZfPxwd3e79zX0RtMxhcdWcJnI3ov6FHVSvTjG-teDEbJKunIyvWr3Ks887PTGRZqBr_-BjOquebwV5YJAi5WqdSoS7VOCRix0fXq3OJ9o5CBuk2JirS1R9qd0B5PHm1wzaQjcNkKdLg3PG02loC3N59-RW6x7P2i-FohkxkomlBKbXExzWdi54X1ytduYuO4WAygW1VUkox3InET7Xb7AKXkqNT-JKJ-2c9bZWlroFc6YyNwQ-qCJDYzZP1zIr17=w737-h982-no)  
+> ![Fusion of intersecting points 1](https://gdurl.com/wHBL)
+> ![Fusion of intersecting points 2](https://gdurl.com/6JSq)  
 
 After having done this, we perform a *capping* operation that seals the end points together, i.e., adds an edge between A''-A' and B''-B' in the above example.  
 All that's left now is to extrude the generated figure in 3D and output a *ply* file.  The file **face_maker.py** does that, leaving us with the final task of rendering the 3D model.
